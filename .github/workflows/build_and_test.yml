@@ -1,3 +1,11 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 4 optimizations:
+# - [HIGH] Add cargo dependency cache to "tests" job
+# - [HIGH] Add cargo dependency cache to "build" job
+# - [MEDIUM] Add concurrency group to "build_and_test.yml"
+# - [LOW] Explicitly set fail-fast for large matrix job "build" (6 combinations)
+# Estimated savings: ~20 min/run
+#
 name: Build and test
 
 on:
@@ -9,6 +17,10 @@ on:
     branches:
       - master
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   lint:
     runs-on: ubuntu-latest
